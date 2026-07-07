@@ -1,0 +1,343 @@
+(() => {
+  "use strict";
+
+  const heroImage = document.getElementById("s3HeroImage");
+  const heroFallback = document.getElementById("s3HeroFallback");
+  const thumbButtons = Array.from(document.querySelectorAll(".s3-thumb"));
+  const thumbImages = [
+    document.getElementById("s3ThumbImage1"),
+    document.getElementById("s3ThumbImage2")
+  ];
+  const titleEl = document.getElementById("s3Title");
+  const categoryEl = document.getElementById("s3Category");
+  const descriptionEl = document.getElementById("s3Description");
+  const linkButton = document.getElementById("s3LinkButton");
+  const metadataEl = document.getElementById("s3Metadata");
+
+  function getQueryValue(name) {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      return String(params.get(name) || "").trim();
+    } catch (_e) {
+      return "";
+    }
+  }
+
+  function getStoredProjectPayload() {
+    try {
+      const raw = sessionStorage.getItem("work-stage3-current-project");
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      return (parsed && typeof parsed === "object") ? parsed : null;
+    } catch (_e) {
+      return null;
+    }
+  }
+
+  function getProjectStore() {
+    try {
+      if (window.PROJECTS && typeof window.PROJECTS === "object") return window.PROJECTS;
+    } catch (_e) {}
+
+    try {
+      if (
+        window.parent &&
+        window.parent !== window &&
+        window.parent.PROJECTS &&
+        typeof window.parent.PROJECTS === "object"
+      ) {
+        return window.parent.PROJECTS;
+      }
+    } catch (_e) {}
+
+    return {};
+  }
+
+  function loadLocalProjectStore() {
+    return new Promise((resolve) => {
+      const existing = getProjectStore();
+      if (existing && Object.keys(existing).length) {
+        resolve(existing);
+        return;
+      }
+
+      const already = document.querySelector('script[data-project-store-loader="true"]');
+      if (already) {
+        already.addEventListener("load", () => resolve(getProjectStore()), { once: true });
+        already.addEventListener("error", () => resolve(getProjectStore()), { once: true });
+        return;
+      }
+
+      const script = document.createElement("script");
+      script.src = "../js/projects-data.js?v=20260320-stage3";
+      script.async = false;
+      script.setAttribute("data-project-store-loader", "true");
+      script.addEventListener("load", () => resolve(getProjectStore()), { once: true });
+      script.addEventListener("error", () => resolve(getProjectStore()), { once: true });
+      document.head.appendChild(script);
+    });
+  }
+
+  function findProjectByTitle(store, title) {
+    const wanted = String(title || "").trim().toLowerCase();
+    if (!wanted || !store || typeof store !== "object") return null;
+
+    const ids = Object.keys(store);
+    for (let i = 0; i < ids.length; i++) {
+      const item = store[ids[i]];
+      if (!item || typeof item !== "object") continue;
+      if (String(item.title || "").trim().toLowerCase() === wanted) return item;
+    }
+    return null;
+  }
+
+  function splitIntoParagraphs(text) {
+    const raw = String(text || "").replace(/\r/g, "").trim();
+    if (!raw) return [];
+    return raw
+      .split(/\n\s*\n/g)
+      .map((value) => value.replace(/\s+/g, " ").trim())
+      .filter(Boolean);
+  }
+
+  function normalizeProjectImagePath(path) {
+    const raw = String(path || "").trim();
+    if (!raw) return "";
+
+    let candidate = raw.replace(/\\/g, "/");
+    if (/^(?:https?:|data:|blob:)/i.test(candidate)) return candidate;
+
+    const origin = String(window.location.origin || "").replace(/\/$/, "");
+
+    if (/^[a-zA-Z]:\//.test(candidate)) {
+      const lower = candidate.toLowerCase();
+      const marker = "/work/assets/projects/";
+      const idx = lower.indexOf(marker);
+      if (idx !== -1) return origin + candidate.slice(idx);
+    }
+
+    if (candidate.indexOf("/work/assets/projects/") !== -1) {
+      return origin + candidate.slice(candidate.indexOf("/work/assets/projects/"));
+    }
+
+    if (candidate.indexOf("work/assets/projects/") !== -1) {
+      return origin + "/" + candidate.slice(candidate.indexOf("work/assets/projects/"));
+    }
+
+    try {
+      return new URL(candidate, window.location.href).href;
+    } catch (_e) {}
+
+    return candidate;
+  }
+
+  function swapImageExtension(path) {
+    const raw = String(path || "").trim();
+    if (!raw) return "";
+    if (/\.jpg$/i.test(raw)) return raw.replace(/\.jpg$/i, ".jpeg");
+    if (/\.jpeg$/i.test(raw)) return raw.replace(/\.jpeg$/i, ".jpg");
+    return "";
+  }
+
+  function buildImageCandidates(path) {
+    const raw = String(path || "").trim();
+    if (!raw) return [];
+
+    const variants = [];
+    const seen = new Set();
+
+    function add(value) {
+      const v = normalizeProjectImagePath(value);
+      if (!v || seen.has(v)) return;
+      seen.add(v);
+      variants.push(v);
+    }
+
+    add(raw);
+
+    const swapped = swapImageExtension(raw);
+    if (swapped) add(swapped);
+
+    const cleaned = raw.replace(/^\.\//, "").replace(/^\.\.\//, "");
+    if (cleaned && cleaned !== raw) add(cleaned);
+
+    const swappedCleaned = swapImageExtension(cleaned);
+    if (swappedCleaned) add(swappedCleaned);
+
+    const fileName = raw.replace(/\\/g, "/").split("/").pop() || "";
+    const folderMatch = raw.replace(/\\/g, "/").match(/projects\/([^\/]+)\/[^\/]+$/i);
+
+    if (folderMatch && folderMatch[1] && fileName) {
+      add("/work/assets/projects/" + folderMatch[1] + "/" + fileName);
+      const swappedName = swapImageExtension(fileName);
+      if (swappedName) add("/work/assets/projects/" + folderMatch[1] + "/" + swappedName);
+    }
+
+    return variants;
+  }
+
+  function attachImageWithFallback(imgEl, fallbackEl, path, altText) {
+    if (!imgEl) return Promise.resolve(false);
+
+    const candidates = buildImageCandidates(path);
+    if (!candidates.length) {
+      imgEl.removeAttribute("src");
+      imgEl.alt = altText || "";
+      if (fallbackEl) fallbackEl.style.display = "grid";
+      return Promise.resolve(false);
+    }
+
+    return new Promise((resolve) => {
+      let index = 0;
+
+      const tryNext = () => {
+        if (index >= candidates.length) {
+          imgEl.removeAttribute("src");
+          imgEl.alt = altText || "";
+          if (fallbackEl) fallbackEl.style.display = "grid";
+          resolve(false);
+          return;
+        }
+
+        const src = candidates[index++];
+        const probe = new Image();
+        probe.onload = () => {
+          imgEl.src = src;
+          imgEl.alt = altText || "";
+          if (fallbackEl) fallbackEl.style.display = "none";
+          resolve(true);
+        };
+        probe.onerror = () => {
+          tryNext();
+        };
+        probe.src = src;
+      };
+
+      tryNext();
+    });
+  }
+
+  function setParagraphs(paragraphs) {
+    descriptionEl.innerHTML = "";
+    const items = paragraphs.length ? paragraphs : ["Project description will appear here once the selected item has written content."];
+    items.forEach((paragraph) => {
+      const p = document.createElement("p");
+      p.textContent = paragraph;
+      descriptionEl.appendChild(p);
+    });
+  }
+
+  function setMetadata(project, images) {
+    metadataEl.innerHTML = "";
+
+    const chips = [];
+    const category = String((project && project.category) || "").trim();
+    const projectId = String((project && project.id) || "").trim();
+
+    if (category) chips.push(category);
+    if (projectId) chips.push(projectId);
+    if (images && images.length) chips.push(images.length + " images");
+
+    if (!chips.length) {
+      metadataEl.style.display = "none";
+      return;
+    }
+
+    metadataEl.style.display = "flex";
+
+    chips.forEach((label) => {
+      const chip = document.createElement("span");
+      chip.className = "s3-chip";
+      chip.textContent = label;
+      metadataEl.appendChild(chip);
+    });
+  }
+
+  function setLink(url) {
+    const href = String(url || "").trim();
+    if (!href) {
+      linkButton.setAttribute("aria-disabled", "true");
+      linkButton.removeAttribute("href");
+      linkButton.textContent = "Link Unavailable";
+      return;
+    }
+
+    linkButton.removeAttribute("aria-disabled");
+    linkButton.href = href;
+    linkButton.textContent = "Open Project";
+  }
+
+  function setActiveThumb(index) {
+    thumbButtons.forEach((button, i) => {
+      button.classList.toggle("is-active", i === index);
+    });
+  }
+
+  function wireGallery(images, title) {
+    const galleryImages = [images[1] || "", images[2] || ""];
+    const heroPool = [images[0] || "", images[1] || "", images[2] || ""].filter(Boolean);
+
+    function showHero(path) {
+      return attachImageWithFallback(heroImage, heroFallback, path, title ? title + " hero image" : "Project image");
+    }
+
+    thumbButtons.forEach((button, index) => {
+      const imgEl = thumbImages[index];
+      const path = galleryImages[index] || "";
+      const fallback = button.querySelector(".s3-thumbFallback");
+
+      attachImageWithFallback(imgEl, fallback, path, title ? title + " thumbnail " + (index + 1) : "Project thumbnail");
+
+      button.addEventListener("click", () => {
+        const wanted = path || heroPool[index + 1] || heroPool[0] || "";
+        setActiveThumb(index);
+        showHero(wanted);
+      });
+    });
+
+    setActiveThumb(0);
+    showHero(heroPool[0] || galleryImages[0] || "");
+  }
+
+  async function init() {
+    const projectId = getQueryValue("id");
+    const stored = getStoredProjectPayload();
+    const fallbackTitle = getQueryValue("project") || ((stored && stored.projectTitle) ? String(stored.projectTitle).trim() : "Project");
+
+    await loadLocalProjectStore();
+    const store = getProjectStore();
+
+    let project = null;
+    const idCandidates = [
+      projectId,
+      stored && stored.projectId,
+      stored && stored.id
+    ].map((value) => String(value || "").trim()).filter(Boolean);
+
+    for (let i = 0; i < idCandidates.length; i++) {
+      if (store && store[idCandidates[i]]) {
+        project = store[idCandidates[i]];
+        break;
+      }
+    }
+
+    if (!project && fallbackTitle) {
+      project = findProjectByTitle(store, fallbackTitle);
+    }
+
+    const title = String((project && project.title) || fallbackTitle || "Project").trim() || "Project";
+    const category = String((project && project.category) || "Project").trim() || "Project";
+    const descriptionText = (project && (project.description || project.text)) || "";
+    const paragraphs = splitIntoParagraphs(descriptionText).slice(0, 4);
+    const images = (project && Array.isArray(project.images) ? project.images : []).filter(Boolean).map((value) => String(value || "").trim()).slice(0, 3);
+
+    titleEl.textContent = title;
+    categoryEl.textContent = category;
+    setParagraphs(paragraphs);
+    setLink(project && project.link);
+    setMetadata(project, images);
+    wireGallery(images, title);
+  }
+
+  init();
+})();

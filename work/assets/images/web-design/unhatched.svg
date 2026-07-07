@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#F8F6F2"/>
+  <!-- Cluster of egg shapes — different sizes and tilts -->
+  <ellipse cx="178" cy="195" rx="28" ry="38" transform="rotate(-18 178 195)" fill="none" stroke="#1C1917" stroke-width="2"/>
+  <ellipse cx="222" cy="188" rx="24" ry="34" transform="rotate(12 222 188)" fill="none" stroke="#1C1917" stroke-width="2"/>
+  <ellipse cx="200" cy="228" rx="26" ry="36" transform="rotate(4 200 228)" fill="none" stroke="#1C1917" stroke-width="2"/>
+  <ellipse cx="158" cy="235" rx="20" ry="28" transform="rotate(-24 158 235)" fill="none" stroke="#1C1917" stroke-width="1.6"/>
+  <ellipse cx="242" cy="230" rx="19" ry="26" transform="rotate(20 242 230)" fill="none" stroke="#1C1917" stroke-width="1.6"/>
+  <ellipse cx="192" cy="168" rx="16" ry="22" transform="rotate(-8 192 168)" fill="none" stroke="#1C1917" stroke-width="1.4"/>
+  <ellipse cx="214" cy="258" rx="15" ry="20" transform="rotate(10 214 258)" fill="none" stroke="#1C1917" stroke-width="1.4"/>
+  <!-- Silk threads -->
+  <path d="M140 160 Q165 185 178 195" fill="none" stroke="#1C1917" stroke-width="0.8" stroke-dasharray="3,4"/>
+  <path d="M260 150 Q238 172 222 188" fill="none" stroke="#1C1917" stroke-width="0.8" stroke-dasharray="3,4"/>
+  <path d="M145 270 Q152 252 158 235" fill="none" stroke="#1C1917" stroke-width="0.8" stroke-dasharray="3,4"/>
+  <path d="M256 275 Q250 253 242 230" fill="none" stroke="#1C1917" stroke-width="0.8" stroke-dasharray="3,4"/>
+</svg>

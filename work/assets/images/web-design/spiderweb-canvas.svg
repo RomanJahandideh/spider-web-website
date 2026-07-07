@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#F8F6F2"/>
+  <!-- Radial spokes (12) -->
+  <g stroke="#1C1917" stroke-width="1" stroke-opacity="0.5">
+    <line x1="200" y1="200" x2="200" y2="60"/>
+    <line x1="200" y1="200" x2="282" y2="84"/>
+    <line x1="200" y1="200" x2="340" y2="158"/>
+    <line x1="200" y1="200" x2="360" y2="240"/>
+    <line x1="200" y1="200" x2="318" y2="316"/>
+    <line x1="200" y1="200" x2="240" y2="355"/>
+    <line x1="200" y1="200" x2="200" y2="360"/>
+    <line x1="200" y1="200" x2="160" y2="355"/>
+    <line x1="200" y1="200" x2="82" y2="316"/>
+    <line x1="200" y1="200" x2="40" y2="240"/>
+    <line x1="200" y1="200" x2="60" y2="158"/>
+    <line x1="200" y1="200" x2="118" y2="84"/>
+  </g>
+  <!-- Concentric polygons (rings) -->
+  <polygon points="200,166 220,171 227,190 220,209 200,214 180,209 173,190 180,171" fill="none" stroke="#1C1917" stroke-width="1.2" stroke-opacity="0.7"/>
+  <polygon points="200,133 236,143 254,178 254,222 236,257 200,267 164,257 146,222 146,178 164,143" fill="none" stroke="#1C1917" stroke-width="1.2" stroke-opacity="0.6"/>
+  <polygon points="200,100 252,116 282,164 282,236 252,284 200,300 148,284 118,236 118,164 148,116" fill="none" stroke="#1C1917" stroke-width="1.2" stroke-opacity="0.45"/>
+  <polygon points="200,66 268,90 310,150 318,250 280,312 200,340 120,312 82,250 90,150 132,90" fill="none" stroke="#1C1917" stroke-width="1" stroke-opacity="0.3"/>
+  <!-- Center void -->
+  <circle cx="200" cy="200" r="28" fill="#F8F6F2" stroke="#1C1917" stroke-width="1.6"/>
+  <!-- Node dots at key intersections -->
+  <g fill="#1C1917">
+    <circle cx="200" cy="166" r="2.5"/><circle cx="220" cy="171" r="2.5"/>
+    <circle cx="227" cy="190" r="2.5"/><circle cx="220" cy="209" r="2.5"/>
+    <circle cx="200" cy="214" r="2.5"/><circle cx="180" cy="209" r="2.5"/>
+    <circle cx="173" cy="190" r="2.5"/><circle cx="180" cy="171" r="2.5"/>
+    <circle cx="200" cy="133" r="2.5"/><circle cx="254" cy="178" r="2.5"/>
+    <circle cx="254" cy="222" r="2.5"/><circle cx="200" cy="267" r="2.5"/>
+    <circle cx="146" cy="222" r="2.5"/><circle cx="146" cy="178" r="2.5"/>
+  </g>
+</svg>

@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<title>Roman Jahandideh | Brand Identity · Motion · Spatial Design</title>
+
+<meta name="description" content="Roman Jahandideh — brand identity and graphic designer based in Vancouver, BC. Proficient in Adobe CC, Cinema 4D, Maya, and AI generative tools. Published researcher in visual perception. Open for projects." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://romanjahandideh.github.io/" />
+<meta property="og:title" content="Roman Jahandideh | Brand Identity · Motion · Spatial Design" />
+<meta property="og:description" content="Designer at the intersection of brand identity, spatial thinking, and visual research. Production-ready assets for digital platforms and branded campaigns. Based in Vancouver, BC." />
+<meta property="og:image" content="https://romanjahandideh.github.io/assets/images/og-preview.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Roman Jahandideh | Brand Identity · Motion · Spatial Design" />
+<meta name="twitter:description" content="Designer at the intersection of brand identity, spatial thinking, and visual research. Based in Vancouver, BC." />
+<meta name="twitter:image" content="https://romanjahandideh.github.io/assets/images/og-preview.jpg" />
+<link rel="canonical" href="https://romanjahandideh.github.io/" />
+<link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg?v=7" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Roman Jahandideh",
+  "jobTitle": "Graphic Designer",
+  "description": "Brand identity and graphic designer based in Vancouver, BC, specializing in motion graphics and spatial design. Published researcher in visual perception.",
+  "url": "https://romanjahandideh.github.io/",
+  "image": "https://romanjahandideh.github.io/assets/images/og-preview.jpg",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Vancouver",
+    "addressRegion": "BC",
+    "addressCountry": "CA"
+  },
+  "sameAs": [
+    "https://www.linkedin.com/in/roman-jahandideh-38b207351",
+    "https://www.researchgate.net/profile/Romman-Jahandideh",
+    "https://www.instagram.com/roman_jahandideh/",
+    "https://romanjahandideh.artstation.com",
+    "https://github.com/RomanJahandideh"
+  ]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="preconnect" href="https://d3js.org">
+
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="assets/css/main.css?v=20260703x" />
+<link rel="stylesheet" href="assets/css/mode-switch.css?v=20260617a" />
+<link rel="stylesheet" href="assets/css/fontawesome-all.min.css" />
+<link rel="stylesheet" href="assets/css/teaching-overlay-redesign.css?v=20260617a" />
+
+<link rel="stylesheet" href="work/assets/css/main.css?v=20260616b" />
+<link rel="stylesheet" href="work/assets/css/work-card.css?v=20260616b" />
+<link rel="stylesheet" href="work/assets/css/work-cards-d3.css?v=20260616b" />
+<link rel="stylesheet" href="work/assets/css/stage3-modal.css?v=20260616b" />
+<link rel="stylesheet" href="work/assets/css/gallery.css?v=20260617a" />
+<link rel="stylesheet" href="assets/css/home-clouds.css?v=20260616b" />
+<link rel="stylesheet" href="assets/css/transitions.css?v=20260617a" />
+<link rel="stylesheet" href="assets/css/services.css?v=20260703q" />
+<link rel="stylesheet" href="assets/css/toolbar.css?v=20260704b" />
+<link rel="stylesheet" href="assets/css/home-scroll-sequence.css?v=20260617a" />
+<link rel="stylesheet" href="assets/css/home-smoke.css?v=20260616b" />
+<link rel="stylesheet" href="assets/css/home-intro.css?v=20260703r" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css" />
+</head>
+
+<body data-mode="home" class="mode-home">
+
+<div id="bg"></div>
+
+<!-- 3D floating artwork background — driven by artwork-3d-bg.js -->
+<canvas id="artwork-3d-bg" aria-hidden="true"></canvas>
+
+<!-- ── Sound toggle ── -->
+<button id="snd-toggle" aria-label="Mute sound" title="Toggle sound">
+  <i class="fas fa-volume-high snd-icon-on"></i>
+  <i class="fas fa-volume-xmark snd-icon-off"></i>
+</button>
+
+<!-- ── Mode transition curtain ── -->
+<div id="mode-curtain" aria-hidden="true">
+  <div class="curtain-face">
+    <span class="curtain-label"></span>
+  </div>
+</div>
+
+
+<canvas id="fog-trail-canvas" aria-hidden="true"></canvas>
+<div id="home-spiderweb-canvas" aria-hidden="true"></div>
+
+<!-- Cream veil: softens home state; fades out as you scroll in -->
+<div id="scene-veil" aria-hidden="true"></div>
+
+<!-- Welcome intro — visible by default to prevent FOUC; JS fades out after 2s -->
+<div id="site-intro">
+  <!--
+    Mirror the hero grid exactly so WELCOME lands
+    in the same position as JAHANDIDEH on the main page.
+    Ghost elements match ROMAN above and designer-title+role+button below.
+  -->
+  <div class="wc-frame">
+    <span class="wc-first-ghost" aria-hidden="true">ROMAN</span>
+    <div id="site-intro-word" aria-label="Welcome">WELCOME</div>
+  </div>
+  <span class="wc-sub-ghost" aria-hidden="true"></span>
+  <p id="site-intro-skip" style="display:none"></p>
+</div>
+
+<!-- Scroll-sequence service step cards (desktop; GSAP drives opacity) -->
+<div id="seq-steps" aria-hidden="true">
+  <div class="seq-step-card" data-step="0">
+    <h3 class="seq-step-title">Brand Identity &amp; Visual Systems</h3>
+    <p class="seq-step-desc">Complete identity systems — logo, typography, colour palette, layout grid — built for consistency across every touchpoint from print collateral to digital campaigns.</p>
+    <a href="#" class="svc-view-work-link seq-step-link">View Work <span aria-hidden="true">&#8594;</span></a>
+  </div>
+  <div class="seq-step-card" data-step="1">
+    <h3 class="seq-step-title">Motion Graphics &amp; 3D Production</h3>
+    <p class="seq-step-desc">Concept-to-final motion work using Cinema 4D, Maya, and After Effects — animated campaigns, 3D visualisations, and visual storytelling built for branded platforms.</p>
+    <a href="#" class="svc-view-work-link seq-step-link">View Work <span aria-hidden="true">&#8594;</span></a>
+  </div>
+  <div class="seq-step-card" data-step="2">
+    <h3 class="seq-step-title">Print &amp; Campaign Design</h3>
+    <p class="seq-step-desc">Production-ready deliverables — large-format print, social media graphics, poster and packaging design — prepped and proofed for campaigns that ship without revision rounds.</p>
+    <a href="#" class="svc-view-work-link seq-step-link">View Work <span aria-hidden="true">&#8594;</span></a>
+  </div>
+  <div class="seq-step-card" data-step="3">
+    <h3 class="seq-step-title">Spatial &amp; Immersive Design</h3>
+    <p class="seq-step-desc">Environmental graphics and spatial visualisation bridging architecture and brand — VR/AR asset production, exhibition graphics, and experiential design informed by published research in depth perception.</p>
+    <a href="#" class="svc-view-work-link seq-step-link">View Work <span aria-hidden="true">&#8594;</span></a>
+  </div>
+</div>
+
+<div id="site-nav"></div>
+
+<div id="global-site-hints" aria-hidden="true">
+  <p class="global-site-hint global-site-hint-primary">
+    <span class="hint-for-home"><span class="hint-desktop">Scroll to journey through the work.</span><span class="hint-touch">Swipe to journey through the work.</span></span>
+    <span class="hint-for-work"><span class="hint-desktop">Hover a sphere to reveal its category — click to explore.</span><span class="hint-touch">Tap a sphere to explore its category.</span></span>
+    <span class="hint-for-teaching"><span class="hint-desktop">Hover a subject to reveal it — click to dive deeper.</span><span class="hint-touch">Tap a subject to reveal it.</span></span>
+    <span class="hint-for-services"><span class="hint-desktop">Hover a service to reveal it — click to learn more.</span><span class="hint-touch">Tap a service to learn more.</span></span>
+  </p>
+  <p class="global-site-hint global-site-hint-secondary">© 2026 Roman Jahandideh. All rights reserved.</p>
+</div>
+
+<!-- ================= HOME ================= -->
+
+<main id="top" class="hero">
+
+  <div id="eyes" style="opacity:0">
+    <div class="eye">
+      <div class="glasses-ring">
+        <span class="ring-marker"></span>
+      </div>
+      <div class="pupil"></div>
+    </div>
+  </div>
+
+  <h1 class="name">
+    <span class="first-name">ROMAN</span>
+    <span class="last-name">JAHANDIDEH</span>
+  </h1>
+
+  <p class="designer-title">Graphic Designer</p>
+
+  <p class="role">
+    <span class="role-item">Brand Identity</span><span class="role-sep">&nbsp;·&nbsp;</span><span class="role-item">Motion</span><span class="role-sep">&nbsp;·&nbsp;</span><span class="role-item">Spatial Design</span>
+  </p>
+
+  <button id="services-btn" aria-expanded="false" aria-label="Services">
+    Services
+  </button>
+
+  <div id="svc-balls-wrap" aria-hidden="true" role="group" aria-label="Services — click to learn more">
+    <button class="svc-ball" data-idx="0" type="button" aria-label="Brand Identity and Visual Systems">
+      <span class="svc-ball-label">Brand<br>Identity</span>
+    </button>
+    <button class="svc-ball" data-idx="1" type="button" aria-label="Motion Graphics and 3D Production">
+      <span class="svc-ball-label">Motion &amp;<br>3D</span>
+    </button>
+    <button class="svc-ball" data-idx="2" type="button" aria-label="Print and Campaign Design">
+      <span class="svc-ball-label">Print &amp;<br>Campaign</span>
+    </button>
+    <button class="svc-ball" data-idx="3" type="button" aria-label="Spatial and Immersive Design">
+      <span class="svc-ball-label">Spatial &amp;<br>Immersive</span>
+    </button>
+  </div>
+
+  <div id="floating-statement">
+    Vancouver, BC &nbsp;·&nbsp; Open for Projects
+  </div>
+
+</main>
+
+<!-- ================= ABOUT ================= -->
+
+<section id="about" class="panel">
+  <div class="panel-inner template-article about-panel-inner about-panel-clean">
+
+    <h2 class="major">About</h2>
+
+    <div class="about-clean-layout">
+      <div class="about-clean-top">
+        <div class="about-clean-eyebrow">Career Journey</div>
+        <p class="about-clean-title">A visual timeline of my academic, artistic, and technical path.</p>
+      </div>
+
+      <div class="about-clean-timeline">
+        <iframe
+          src="https://cdn.knightlab.com/libs/timeline3/latest/embed/index.html?source=v2%3A2PACX-1vTKxs9hIhSFF0u99AZULMMe5vzgvLHjPTI3DQzaboQD49Y624idx3M316gdFTD2mVCgFU3EwvOUKCvr&font=Default&lang=en&start_at_end=true&timenav_position=bottom&initial_zoom=2&width=100%25&height=650"
+          width="100%"
+          height="650"
+          webkitallowfullscreen
+          mozallowfullscreen
+          allowfullscreen
+          frameborder="0"
+          loading="lazy">
+        </iframe>
+      </div>
+
+      <div class="about-clean-intro">
+        <div class="about-clean-intro-label">Introduction</div>
+        <p class="about-clean-intro-text">
+          Brand identity and graphic designer with a background in architecture, landscape design, and interactive arts. I build visual systems — identities, motion assets, print campaigns, and spatial graphics — grounded in research-led thinking and a decade of production experience across Istanbul, Vancouver, and digital platforms worldwide.
+        </p>
+      </div>
+    </div>
+
+    <a class="panel-close" href="#top">Close</a>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+
+<div id="contact" class="site-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Contact Roman Jahandideh">
+
+  <div class="contact-window-body">
+    <div class="abt-eyebrow">Contact</div>
+
+    <div class="contact-grid">
+
+      <!-- Left: Form -->
+      <form id="contact-form" class="contact-form" action="#" method="post" autocomplete="on">
+        <div class="fields">
+
+          <div class="field half">
+            <label for="contact-name">Name</label>
+            <input id="contact-name" name="from_name" type="text" placeholder="Your name" />
+          </div>
+
+          <div class="field half">
+            <label for="contact-email">Email</label>
+            <input id="contact-email" name="reply_email" type="email" placeholder="you@domain.com" />
+          </div>
+
+          <div class="field">
+            <label for="contact-message">Message</label>
+            <textarea id="contact-message" name="message" rows="5" placeholder="Describe the project — brand identity, campaign, motion, or spatial work."></textarea>
+          </div>
+
+        </div>
+
+        <div class="contact-actions">
+          <button type="submit" class="btn primary">Send Message</button>
+          <button type="reset" class="btn">Reset</button>
+        </div>
+      </form>
+
+      <!-- Right: Professional links -->
+      <aside class="contact-side" aria-label="Professional links">
+        <div class="contact-card">
+          <div class="contact-card-title">Find me online</div>
+
+          <div class="contact-links" role="list">
+
+            <!-- LinkedIn -->
+            <a class="contact-link" role="listitem" href="https://www.linkedin.com/in/roman-jahandideh-38b207351" target="_blank" rel="noopener">
+              <span class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" role="img" focusable="false">
+                  <path d="M20.447 20.452H17.21v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.0V9.0h3.111v1.561h.044c.434-.823 1.494-1.69 3.073-1.69 3.287 0 3.89 2.164 3.89 4.977v6.604zM5.337 7.433a1.81 1.81 0 1 1 0-3.62 1.81 1.81 0 0 1 0 3.62zM6.956 20.452H3.716V9.0h3.24v11.452z"/>
+                </svg>
+              </span>
+              <span class="text">
+                <span class="label">LinkedIn</span>
+                <span class="meta">Professional profile</span>
+              </span>
+            </a>
+
+            <!-- ResearchGate -->
+            <a class="contact-link" role="listitem" href="https://www.researchgate.net/profile/Romman-Jahandideh" target="_blank" rel="noopener">
+              <span class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" role="img" focusable="false">
+                  <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm5.37 14.566h-2.284c-1.095 0-1.5-.43-1.5-1.525v-1.274c0-.79-.324-1.1-1.13-1.1H10.8v3.9H8.63V7.434h4.515c2.534 0 3.67 1.1 3.67 2.95 0 1.29-.68 2.16-1.76 2.46v.03c.976.29 1.315.95 1.315 2.06v.92c0 .45.12.69.63.69zM12.94 11.12c1.006 0 1.53-.34 1.53-1.155 0-.79-.524-1.14-1.53-1.14H10.8v2.295h2.14z"/>
+                </svg>
+              </span>
+              <span class="text">
+                <span class="label">ResearchGate</span>
+                <span class="meta">Publications & research</span>
+              </span>
+            </a>
+
+            <!-- Behance -->
+            <a class="contact-link" role="listitem" href="https://www.behance.net/Romman" target="_blank" rel="noopener">
+              <span class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" role="img" focusable="false">
+                  <path d="M9.6 11.1c.66-.34 1.1-1.04 1.1-1.86 0-1.84-1.34-2.74-3.5-2.74H2v10.9h5.4c2.3 0 3.8-1 3.8-3.08 0-1.3-.66-2.28-1.6-2.72zM4.35 8.3h2.45c.98 0 1.55.35 1.55 1.18 0 .88-.57 1.2-1.55 1.2H4.35V8.3zm2.75 7.05H4.35v-2.7h2.8c1.1 0 1.75.45 1.75 1.35 0 1-.65 1.35-1.8 1.35zM14.1 7.55h4.2V6.2h-4.2v1.35zm2.05 2.05c-2.55 0-4.15 1.82-4.15 4.1 0 2.5 1.52 4.2 4.25 4.2 1.82 0 3.25-.9 3.75-2.6h-2.1c-.2.6-.8.95-1.55.95-1.1 0-1.75-.6-1.82-1.75h5.6c.12-2.6-1.38-4.9-3.98-4.9zm-1.6 3.35c.15-1.05.75-1.6 1.62-1.6.98 0 1.5.55 1.58 1.6h-3.2z"/>
+                </svg>
+              </span>
+              <span class="text">
+                <span class="label">Behance</span>
+                <span class="meta">Selected work</span>
+              </span>
+            </a>
+
+            <!-- Instagram -->
+            <a class="contact-link" role="listitem" href="https://www.instagram.com/roman_jahandideh/" target="_blank" rel="noopener">
+              <span class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" role="img" focusable="false">
+                  <path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm10 2H7a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3zm-5 4.5A5.5 5.5 0 1 1 6.5 12 5.5 5.5 0 0 1 12 8.5zm0 2A3.5 3.5 0 1 0 15.5 12 3.5 3.5 0 0 0 12 10.5zM18 6.8a1.2 1.2 0 1 1-1.2 1.2A1.2 1.2 0 0 1 18 6.8z"/>
+                </svg>
+              </span>
+              <span class="text">
+                <span class="label">Instagram</span>
+                <span class="meta">Process & updates</span>
+              </span>
+            </a>
+
+            <!-- ArtStation -->
+            <a class="contact-link" role="listitem" href="https://romanjahandideh.artstation.com" target="_blank" rel="noopener">
+              <span class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" role="img" focusable="false">
+                  <path d="M0 17.723l2.027 3.505h.001a2.424 2.424 0 0 0 2.164 1.333h13.457l-2.401-4.838H0zm24 .025c0-.484-.143-.935-.388-1.314L15.728 2.728a2.424 2.424 0 0 0-2.129-1.268H8.45L22.549 22c.906-.545 1.451-1.534 1.451-2.252zm-10.444-1.338-3.556-5.797-3.556 5.797h7.112z"/>
+                </svg>
+              </span>
+              <span class="text">
+                <span class="label">ArtStation</span>
+                <span class="meta">Full portfolio</span>
+              </span>
+            </a>
+
+            <!-- GitHub -->
+            <a class="contact-link" role="listitem" href="https://github.com/RomanJahandideh" target="_blank" rel="noopener">
+              <span class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" role="img" focusable="false">
+                  <path d="M12 .5C5.73.5.75 5.48.75 11.75c0 4.88 3.17 9.02 7.57 10.48.55.1.75-.24.75-.53v-1.86c-3.08.67-3.73-1.3-3.73-1.3-.5-1.28-1.23-1.62-1.23-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.6 1.21 3.23.93.1-.72.39-1.21.7-1.49-2.46-.28-5.05-1.23-5.05-5.48 0-1.21.43-2.2 1.14-2.98-.11-.28-.49-1.41.11-2.94 0 0 .93-.3 3.05 1.14.88-.24 1.83-.36 2.77-.36.94 0 1.89.12 2.77.36 2.12-1.44 3.05-1.14 3.05-1.14.6 1.53.22 2.66.11 2.94.71.78 1.14 1.77 1.14 2.98 0 4.26-2.6 5.2-5.08 5.48.4.35.76 1.04.76 2.1v3.11c0 .29.2.64.76.53 4.4-1.46 7.56-5.6 7.56-10.48C23.25 5.48 18.27.5 12 .5z"/>
+                </svg>
+              </span>
+              <span class="text">
+                <span class="label">GitHub</span>
+                <span class="meta">Code & prototypes</span>
+              </span>
+            </a>
+
+          </div>
+
+          <div class="contact-note">
+
+          </div>
+          <a class="contact-cv-btn" href="Roman_Jahandideh_CV.pdf" download="Roman_Jahandideh_CV.pdf">
+            Download CV
+          </a>
+        </div>
+      </aside>
+
+    </div>
+
+  </div>
+</div>
+
+<!-- ================= WORK ================= -->
+
+<main id="main" aria-hidden="true">
+
+  <section id="work" class="work">
+
+    <div class="work-wrap">
+
+      <div id="card-stack" class="work-scale-wrap stack-default">
+
+        <div class="one-div" id="main-stack">
+
+          <a class="layer layer1" data-category="Graphic Design" role="button" tabindex="0" aria-label="Browse Graphic Design">
+            <div class="label">Graphic Design</div>
+          </a>
+
+          <a class="layer layer2" data-category="Animation" role="button" tabindex="0" aria-label="Browse Animation">
+            <div class="label">Animation</div>
+          </a>
+
+          <a class="layer layer3" data-category="Design Process" role="button" tabindex="0" aria-label="Browse Design Process">
+            <div class="label">Design Process</div>
+          </a>
+
+          <a class="layer layer4" data-category="Web Design" role="button" tabindex="0" aria-label="Browse Web Design">
+            <div class="label">Web Design</div>
+          </a>
+
+          <a class="layer layer5" data-category="Concept Art" role="button" tabindex="0" aria-label="Browse Concept Art">
+            <div class="label">Concept Art</div>
+          </a>
+
+          <a class="layer layer6" data-category="Font Design" role="button" tabindex="0" aria-label="Browse Font Design">
+            <div class="label">Font Design</div>
+          </a>
+
+        </div>
+      </div>
+
+      <div id="graph-container"></div>
+
+      <p class="work-hint">
+        Click any sphere to browse that category.
+      </p>
+
+    </div>
+
+  </section>
+
+</main>
+
+<!-- ================= SERVICE DESCRIPTION PANEL ================= -->
+
+<div id="svc-desc" aria-hidden="true" aria-live="polite">
+  <div id="svc-desc-inner">
+    <p id="svc-desc-text"></p>
+    <a id="svc-view-work" href="#" class="svc-view-work-link" style="visibility:hidden">
+      View Work &rarr;
+    </a>
+  </div>
+</div>
+
+<!-- ================= ABOUT WINDOW ================= -->
+
+<div id="about-window" class="site-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="About Roman Jahandideh">
+
+  <!-- Text view (initial) -->
+  <div class="abt-view abt-text-view">
+    <div>
+      <div class="abt-eyebrow">About</div>
+      <p class="abt-title">Brand identity designer with an architect's eye and published research in how people see.</p>
+      <div class="abt-location">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentColor"/></svg>
+        Vancouver, BC
+      </div>
+    </div>
+    <hr class="abt-divider">
+    <p class="abt-body">Designer at the intersection of brand identity, spatial thinking, and visual research with a deep academic background in Graphic Design and interactive arts. Proficient in Adobe Creative Suite, 3D visualization, motion graphics, digital marketing, and visual storytelling, delivering production-ready assets for digital platforms and branded campaigns. Brings rare depth to branding work through systems-level thinking, published research on color effects and depth perception, and instructs design at Simon Fraser University.</p>
+    <a class="abt-publication" href="https://www.researchgate.net/profile/Romman-Jahandideh" target="_blank" rel="noopener">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" fill="currentColor"/></svg>
+      Published in <em>Creating Immersive Virtual Landscapes</em>, eCAADe 2023
+    </a>
+    <button class="abt-timeline-btn" id="abt-timeline-btn" type="button">
+      Visual Timeline
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+        <path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Timeline view (revealed by button) -->
+  <div class="abt-view abt-timeline-view">
+    <button class="abt-back-btn" id="abt-back-btn" type="button">
+      <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+        <path d="M6.5 1.5L2 5l4.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Back
+    </button>
+    <p class="abt-timeline-view-title">Career Journey</p>
+    <div class="abt-timeline-wrap">
+      <iframe
+        data-src="https://cdn.knightlab.com/libs/timeline3/latest/embed/index.html?source=v2%3A2PACX-1vTKxs9hIhSFF0u99AZULMMe5vzgvLHjPTI3DQzaboQD49Y624idx3M316gdFTD2mVCgFU3EwvOUKCvr&font=Default&lang=en&start_at_end=true&timenav_position=bottom&initial_zoom=2&width=100%25&height=650"
+        width="100%"
+        height="100%"
+        frameborder="0"
+        webkitallowfullscreen
+        mozallowfullscreen
+        allowfullscreen
+        title="Career timeline">
+      </iframe>
+    </div>
+  </div>
+
+</div>
+
+<!-- GSAP 3.15 — animation engine -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/ScrollTrigger.min.js" defer></script>
+<!-- GLightbox — fullscreen image lightbox -->
+<script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js" defer></script>
+
+<script src="assets/js/main.js?v=20260704a" defer></script>
+<script src="assets/js/nav.js?v=20260617a" defer></script>
+<script src="assets/js/teaching-overlay-redesign.js" defer></script>
+<script src="assets/js/home-fog-trail.js" defer></script>
+
+<script src="https://d3js.org/d3.v3.min.js" defer></script>
+
+<!-- =========================================================
+     STAGE 3 PATH FIX (IMPORTANT)
+     If any code tries to load /assets/creative/* (root),
+     rewrite it to /work/assets/creative/* so Stage 3 works
+     both after scroll and after clicking WORK.
+     ========================================================= -->
+<script>
+(function () {
+  if (!window.fetch) return;
+
+  var originalFetch = window.fetch.bind(window);
+
+  function fixUrl(url) {
+    try {
+      var abs = new URL(url, window.location.href);
+
+      if (abs.pathname.indexOf("/assets/creative/") === 0) {
+        abs.pathname = abs.pathname.replace(/^\/assets\/creative\//, "/work/assets/creative/");
+        return abs.toString();
+      }
+
+      return url;
+    } catch (e) {
+      return url;
+    }
+  }
+
+  window.fetch = function (input, init) {
+    if (typeof input === "string") {
+      return originalFetch(fixUrl(input), init);
+    }
+
+    if (input && typeof input === "object" && input.url) {
+      var newUrl = fixUrl(input.url);
+      if (newUrl !== input.url) {
+        var req = new Request(newUrl, input);
+        return originalFetch(req, init);
+      }
+    }
+
+    return originalFetch(input, init);
+  };
+})();
+</script>
+
+<script>
+(function () {
+  function rewriteCreativePath(url) {
+    if (!url) return url;
+
+    var s = String(url);
+
+    if (s.indexOf("/assets/creative/") === 0) {
+      return s.replace(/^\/assets\/creative\//, "/work/assets/creative/");
+    }
+
+    if (s.indexOf("assets/creative/") === 0) {
+      return s.replace(/^assets\/creative\//, "work/assets/creative/");
+    }
+
+    return s;
+  }
+
+  if (window.fetch) {
+    var _fetch = window.fetch.bind(window);
+    window.fetch = function (input, init) {
+      if (typeof input === "string") {
+        return _fetch(rewriteCreativePath(input), init);
+      }
+      if (input && typeof input === "object" && input.url) {
+        var fixed = rewriteCreativePath(input.url);
+        if (fixed !== input.url) {
+          return _fetch(new Request(fixed, input), init);
+        }
+      }
+      return _fetch(input, init);
+    };
+  }
+
+  if (window.XMLHttpRequest && XMLHttpRequest.prototype && XMLHttpRequest.prototype.open) {
+    var _open = XMLHttpRequest.prototype.open;
+    XMLHttpRequest.prototype.open = function (method, url) {
+      arguments[1] = rewriteCreativePath(url);
+      return _open.apply(this, arguments);
+    };
+  }
+
+  function fixElementAttr(el, attr) {
+    try {
+      if (!el || !el.getAttribute) return;
+      var v = el.getAttribute(attr);
+      var fixed = rewriteCreativePath(v);
+      if (fixed && fixed !== v) {
+        el.setAttribute(attr, fixed);
+      }
+    } catch (e) {}
+  }
+
+  function fixAll(root) {
+    var scope = root || document;
+
+    var iframes = scope.querySelectorAll ? scope.querySelectorAll("iframe[src]") : [];
+    for (var i = 0; i < iframes.length; i++) fixElementAttr(iframes[i], "src");
+
+    var embeds = scope.querySelectorAll ? scope.querySelectorAll("embed[src]") : [];
+    for (var j = 0; j < embeds.length; j++) fixElementAttr(embeds[j], "src");
+
+    var objects = scope.querySelectorAll ? scope.querySelectorAll("object[data]") : [];
+    for (var k = 0; k < objects.length; k++) fixElementAttr(objects[k], "data");
+
+    var links = scope.querySelectorAll ? scope.querySelectorAll("a[href]") : [];
+    for (var m = 0; m < links.length; m++) fixElementAttr(links[m], "href");
+  }
+
+  fixAll(document);
+
+  var obs = new MutationObserver(function (mutations) {
+    for (var i = 0; i < mutations.length; i++) {
+      var mu = mutations[i];
+
+      if (mu.type === "attributes") {
+        var t = mu.target;
+        if (mu.attributeName === "src") fixElementAttr(t, "src");
+        if (mu.attributeName === "href") fixElementAttr(t, "href");
+        if (mu.attributeName === "data") fixElementAttr(t, "data");
+      }
+
+      if (mu.type === "childList") {
+        for (var n = 0; n < mu.addedNodes.length; n++) {
+          var node = mu.addedNodes[n];
+          if (node && node.nodeType === 1) {
+            fixAll(node);
+          }
+        }
+      }
+    }
+  });
+
+  obs.observe(document.documentElement, {
+    subtree: true,
+    childList: true,
+    attributes: true,
+    attributeFilter: ["src", "href", "data"]
+  });
+})();
+</script>
+
+<script src="work/assets/js/stage3-modal.js" defer></script>
+<script src="work/assets/js/work-d3-interaction.js" defer></script>
+<script src="work/assets/js/gallery-data.js?v=20260616f" defer></script>
+<script src="work/assets/js/gallery.js?v=20260616d" defer></script>
+<script src="assets/js/transitions.js" defer></script>
+<script src="assets/js/home-scroll-sequence.js" defer></script>
+<script src="assets/js/home-touch-scroll.js?v=20260703a" defer></script>
+<script src="assets/js/services.js?v=20260703a" defer></script>
+<script src="assets/js/toolbar-about.js" defer></script>
+<script src="assets/js/contact-panel.js" defer></script>
+<script src="assets/js/home-intro.js?v=5" defer></script>
+<script src="assets/js/artwork-3d-bg.js?v=20260704a" defer></script>
+
+<script>
+(function(){
+  function syncModalLock(){
+    var h = (location.hash || "").toLowerCase();
+    var open = (h === "#about" || h === "#contact");
+    document.documentElement.classList.toggle("modal-open", open);
+    document.body.classList.toggle("modal-open", open);
+  }
+
+  window.addEventListener("hashchange", syncModalLock, { passive: true });
+  window.addEventListener("load", syncModalLock, { passive: true });
+  syncModalLock();
+
+  function blockScroll(e){
+    var h = (location.hash || "").toLowerCase();
+    if (h !== "#about" && h !== "#contact") return;
+
+    var target = e.target;
+    if (target && target.closest && target.closest("#contact .panel-inner, #about .panel-inner")) {
+      return;
+    }
+
+    e.preventDefault();
+  }
+
+  window.addEventListener("wheel", blockScroll, { passive: false });
+  window.addEventListener("touchmove", blockScroll, { passive: false });
+})();
+</script>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
+<script>
+window.addEventListener('load', function() {
+  emailjs.init({ publicKey: "d7nhsXUjJgF2hEBp3" });
+  var form = document.getElementById('contact-form');
+  if (!form) return;
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    emailjs.sendForm('service_od2ej9r', 'template_lm7g5ls', this)
+      .then(function() { alert('Message sent successfully.'); form.reset(); },
+            function(error) { alert('Failed to send message.'); console.error(error); });
+  });
+}, { once: true });
+</script>
+
+<script>
+window.addEventListener('load', function() {
+  var s = document.createElement('script');
+  s.src = 'assets/js/sound-engine.js?v=20260703e';
+  document.body.appendChild(s);
+}, { once: true });
+</script>
+
+</body>
+</html>
